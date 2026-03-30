@@ -54,7 +54,7 @@ function MediaStreamRecorder(mediaStream) {
         mediaRecorder = new Recorder(mediaStream);
         mediaRecorder.blobs = [];
 
-        var self = this;
+        let self = this;
         mediaRecorder.ondataavailable = function(data) {
             mediaRecorder.blobs.push(data);
             self.ondataavailable(data);
@@ -149,7 +149,7 @@ function MultiStreamRecorder(arrayOfMediaStreams, options) {
         arrayOfMediaStreams = [arrayOfMediaStreams];
     }
 
-    var self = this;
+    let self = this;
 
     var mixer;
     var mediaRecorder;
@@ -212,7 +212,7 @@ function MultiStreamRecorder(arrayOfMediaStreams, options) {
     };
 
     function getVideoTracks() {
-        var tracks = [];
+        let tracks = [];
         arrayOfMediaStreams.forEach(function(stream) {
             stream.getVideoTracks().forEach(function(track) {
                 tracks.push(track);
@@ -322,11 +322,11 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
 
     // requires: chrome://flags/#enable-experimental-web-platform-features
 
-    var videos = [];
-    var isStopDrawingFrames = false;
+    let videos = [];
+    let isStopDrawingFrames = false;
 
-    var canvas = document.createElement('canvas');
-    var context = canvas.getContext('2d');
+    let canvas = document.createElement('canvas');
+    let context = canvas.getContext('2d');
     canvas.style = 'opacity:0;position:absolute;z-index:-1;top: -100000000;left:-1000000000; margin-top:-1000000000;margin-left:-1000000000;';
     (document.body || document.documentElement).appendChild(canvas);
 
@@ -339,13 +339,13 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
     // use gain node to prevent echo
     this.useGainNode = true;
 
-    var self = this;
+    let self = this;
 
     // _____________________________
     // Cross-Browser-Declarations.js
 
     // WebAudio API representer
-    var AudioContext = window.AudioContext;
+    let AudioContext = window.AudioContext;
 
     if (typeof AudioContext === 'undefined') {
         if (typeof webkitAudioContext !== 'undefined') {
@@ -360,7 +360,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
     }
 
     /*jshint -W079 */
-    var URL = window.URL;
+    let URL = window.URL;
 
     if (typeof URL === 'undefined' && typeof webkitURL !== 'undefined') {
         /*global URL:true */
@@ -377,7 +377,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
         }
     }
 
-    var MediaStream = window.MediaStream;
+    let MediaStream = window.MediaStream;
 
     if (typeof MediaStream === 'undefined' && typeof webkitMediaStream !== 'undefined') {
         MediaStream = webkitMediaStream;
@@ -391,7 +391,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
                     return [];
                 }
 
-                var tracks = [];
+                let tracks = [];
                 this.getTracks.forEach(function(track) {
                     if (track.kind.toString().indexOf('video') !== -1) {
                         tracks.push(track);
@@ -405,7 +405,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
                     return [];
                 }
 
-                var tracks = [];
+                let tracks = [];
                 this.getTracks.forEach(function(track) {
                     if (track.kind.toString().indexOf('audio') !== -1) {
                         tracks.push(track);
@@ -425,7 +425,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
         }
     }
 
-    var Storage = {};
+    const Storage = {};
 
     if (typeof AudioContext !== 'undefined') {
         Storage.AudioContext = AudioContext;
@@ -442,10 +442,10 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
             return;
         }
 
-        var videosLength = videos.length;
+        const videosLength = videos.length;
 
-        var fullcanvas = false;
-        var remaining = [];
+        let fullcanvas = false;
+        const remaining = [];
         videos.forEach(function(video) {
             if (!video.stream) {
                 video.stream = {};
@@ -485,10 +485,10 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
             return;
         }
 
-        var x = 0;
-        var y = 0;
-        var width = video.width;
-        var height = video.height;
+        let x = 0;
+        let y = 0;
+        let width = video.width;
+        let height = video.height;
 
         if (idx === 1) {
             x = video.width;
@@ -528,9 +528,9 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
 
     function getMixedStream() {
         isStopDrawingFrames = false;
-        var mixedVideoStream = getMixedVideoStream();
+        const mixedVideoStream = getMixedVideoStream();
 
-        var mixedAudioStream = getMixedAudioStream();
+        const mixedAudioStream = getMixedAudioStream();
         if (mixedAudioStream) {
             mixedAudioStream.getAudioTracks().forEach(function(track) {
                 mixedVideoStream.addTrack(track);
@@ -560,7 +560,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
             console.error('Upgrade to latest Chrome or otherwise enable this flag: chrome://flags/#enable-experimental-web-platform-features');
         }
 
-        var videoStream = new MediaStream();
+        const videoStream = new MediaStream();
 
         capturedStream.getVideoTracks().forEach(function(track) {
             videoStream.addTrack(track);
@@ -587,7 +587,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
             self.gainNode.gain.value = 0; // don't hear self
         }
 
-        var audioTracksLength = 0;
+        let audioTracksLength = 0;
         arrayOfMediaStreams.forEach(function(stream) {
             if (!stream.getAudioTracks().length) {
                 return;
@@ -595,7 +595,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
 
             audioTracksLength++;
 
-            var audioSource = self.audioContext.createMediaStreamSource(stream);
+            let audioSource = self.audioContext.createMediaStreamSource(stream);
 
             if (self.useGainNode === true) {
                 audioSource.connect(self.gainNode);
@@ -616,7 +616,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
     }
 
     function getVideo(stream) {
-        var video = document.createElement('video');
+        let video = document.createElement('video');
 
         if ('srcObject' in video) {
             video.srcObject = stream;
@@ -648,13 +648,13 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
 
         streams.forEach(function(stream) {
             if (stream.getVideoTracks().length) {
-                var video = getVideo(stream);
+                let video = getVideo(stream);
                 video.stream = stream;
                 videos.push(video);
             }
 
             if (stream.getAudioTracks().length && self.audioContext) {
-                var audioSource = self.audioContext.createMediaStreamSource(stream);
+                const audioSource = self.audioContext.createMediaStreamSource(stream);
                 audioSource.connect(self.audioDestination);
                 self.audioSources.push(audioSource);
             }
@@ -710,7 +710,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
                 return;
             }
 
-            var video = getVideo(stream);
+            let video = getVideo(stream);
             video.stream = stream;
             videos.push(video);
         });
@@ -729,7 +729,7 @@ function MultiStreamsMixer(arrayOfMediaStreams) {
 // _____________________________
 // Cross-Browser-Declarations.js
 
-var browserFakeUserAgent = 'Fake/5.0 (FakeOS) AppleWebKit/123 (KHTML, like Gecko) Fake/12.3.4567.89 Fake/123.45';
+const browserFakeUserAgent = 'Fake/5.0 (FakeOS) AppleWebKit/123 (KHTML, like Gecko) Fake/12.3.4567.89 Fake/123.45';
 
 (function(that) {
     if (typeof window !== 'undefined') {
@@ -776,7 +776,7 @@ var browserFakeUserAgent = 'Fake/5.0 (FakeOS) AppleWebKit/123 (KHTML, like Gecko
 })(typeof global !== 'undefined' ? global : window);
 
 // WebAudio API representer
-var AudioContext = window.AudioContext;
+let AudioContext = window.AudioContext;
 
 if (typeof AudioContext === 'undefined') {
     if (typeof webkitAudioContext !== 'undefined') {
@@ -796,7 +796,7 @@ if (typeof window === 'undefined') {
 }
 
 // WebAudio API representer
-var AudioContext = window.AudioContext;
+let AudioContext = window.AudioContext;
 
 if (typeof AudioContext === 'undefined') {
     if (typeof webkitAudioContext !== 'undefined') {
@@ -811,7 +811,7 @@ if (typeof AudioContext === 'undefined') {
 }
 
 /*jshint -W079 */
-var URL = window.URL;
+let URL = window.URL;
 
 if (typeof URL === 'undefined' && typeof webkitURL !== 'undefined') {
     /*global URL:true */
@@ -833,15 +833,15 @@ if (typeof navigator !== 'undefined') {
     };
 }
 
-var IsEdge = navigator.userAgent.indexOf('Edge') !== -1 && (!!navigator.msSaveBlob || !!navigator.msSaveOrOpenBlob);
+const IsEdge = navigator.userAgent.indexOf('Edge') !== -1 && (!!navigator.msSaveBlob || !!navigator.msSaveOrOpenBlob);
 
-var IsOpera = false;
+let IsOpera = false;
 if (typeof opera !== 'undefined' && navigator.userAgent && navigator.userAgent.indexOf('OPR/') !== -1) {
     IsOpera = true;
 }
-var IsChrome = !IsEdge && !IsEdge && !!navigator.webkitGetUserMedia;
+const IsChrome = !IsEdge && !IsEdge && !!navigator.webkitGetUserMedia;
 
-var MediaStream = window.MediaStream;
+let MediaStream = window.MediaStream;
 
 if (typeof MediaStream === 'undefined' && typeof webkitMediaStream !== 'undefined') {
     MediaStream = webkitMediaStream;
@@ -855,7 +855,7 @@ if (typeof MediaStream !== 'undefined') {
                 return [];
             }
 
-            var tracks = [];
+            let tracks = [];
             this.getTracks.forEach(function(track) {
                 if (track.kind.toString().indexOf('video') !== -1) {
                     tracks.push(track);
@@ -869,7 +869,7 @@ if (typeof MediaStream !== 'undefined') {
                 return [];
             }
 
-            var tracks = [];
+            const tracks = [];
             this.getTracks.forEach(function(track) {
                 if (track.kind.toString().indexOf('audio') !== -1) {
                     tracks.push(track);
@@ -939,15 +939,15 @@ function invokeSaveAsDialog(file, fileName) {
         } catch (e) {}
     }
 
-    var fileExtension = (file.type || 'video/webm').split('/')[1];
+    let fileExtension = (file.type || 'video/webm').split('/')[1];
 
     if (fileName && fileName.indexOf('.') !== -1) {
-        var splitted = fileName.split('.');
+        const splitted = fileName.split('.');
         fileName = splitted[0];
         fileExtension = splitted[1];
     }
 
-    var fileFullName = (fileName || (Math.round(Math.random() * 9999999999) + 888888888)) + '.' + fileExtension;
+    const fileFullName = (fileName || (Math.round(Math.random() * 9999999999) + 888888888)) + '.' + fileExtension;
 
     if (typeof navigator.msSaveOrOpenBlob !== 'undefined') {
         return navigator.msSaveOrOpenBlob(file, fileFullName);
@@ -955,7 +955,7 @@ function invokeSaveAsDialog(file, fileName) {
         return navigator.msSaveBlob(file, fileFullName);
     }
 
-    var hyperlink = document.createElement('a');
+    const hyperlink = document.createElement('a');
     hyperlink.href = URL.createObjectURL(file);
     hyperlink.target = '_blank';
     hyperlink.download = fileFullName;
@@ -967,7 +967,7 @@ function invokeSaveAsDialog(file, fileName) {
         (document.body || document.documentElement).appendChild(hyperlink);
     }
 
-    var evt = new MouseEvent('click', {
+    const evt = new MouseEvent('click', {
         view: window,
         bubbles: true,
         cancelable: true
@@ -981,25 +981,25 @@ function invokeSaveAsDialog(file, fileName) {
 }
 
 function bytesToSize(bytes) {
-    var k = 1000;
-    var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    const k = 1000;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
     if (bytes === 0) {
         return '0 Bytes';
     }
-    var i = parseInt(Math.floor(Math.log(bytes) / Math.log(k)), 10);
+    let i = parseInt(Math.floor(Math.log(bytes) / Math.log(k)), 10);
     return (bytes / Math.pow(k, i)).toPrecision(3) + ' ' + sizes[i];
 }
 
 // ______________ (used to handle stuff like http://goo.gl/xmE5eg) issue #129
 // ObjectStore.js
-var ObjectStore = {
+const ObjectStore = {
     AudioContext: AudioContext
 };
 
 function isMediaRecorderCompatible() {
-    var isOpera = !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
-    var isChrome = !!window.chrome && !isOpera;
-    var isFirefox = typeof window.InstallTrigger !== 'undefined';
+    const isOpera = !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
+    const isChrome = !!window.chrome && !isOpera;
+    const isFirefox = typeof window.InstallTrigger !== 'undefined';
 
     if (isFirefox) {
         return true;
@@ -1009,10 +1009,10 @@ function isMediaRecorderCompatible() {
         return false;
     }
 
-    var nVer = navigator.appVersion;
-    var nAgt = navigator.userAgent;
-    var fullVersion = '' + parseFloat(navigator.appVersion);
-    var majorVersion = parseInt(navigator.appVersion, 10);
+    const nVer = navigator.appVersion;
+    const nAgt = navigator.userAgent;
+    let fullVersion = '' + parseFloat(navigator.appVersion);
+    let majorVersion = parseInt(navigator.appVersion, 10);
     var nameOffset, verOffset, ix;
 
     if (isChrome) {
@@ -1054,7 +1054,7 @@ function isMediaRecorderCompatible() {
  */
 
 function MediaRecorderWrapper(mediaStream) {
-    var self = this;
+    let self = this;
 
     /**
      * This method records MediaStream.
@@ -1090,7 +1090,7 @@ function MediaRecorderWrapper(mediaStream) {
 
         self.dontFireOnDataAvailableEvent = false;
 
-        var recorderHints = {
+        let recorderHints = {
             mimeType: self.mimeType
         };
 
@@ -1134,7 +1134,7 @@ function MediaRecorderWrapper(mediaStream) {
             mediaRecorder.ignoreMutedMedia = true;
         }
 
-        var firedOnDataAvailableOnce = false;
+        let firedOnDataAvailableOnce = false;
 
         // Dispatching OnDataAvailable Handler
         mediaRecorder.ondataavailable = function(e) {
@@ -1146,7 +1146,7 @@ function MediaRecorderWrapper(mediaStream) {
 
             firedOnDataAvailableOnce = true;
 
-            var blob = self.getNativeBlob ? e.data : new Blob([e.data], {
+            let blob = self.getNativeBlob ? e.data : new Blob([e.data], {
                 type: self.mimeType || 'video/webm'
             });
 
@@ -1297,7 +1297,7 @@ function MediaRecorderWrapper(mediaStream) {
         if (this.dontFireOnDataAvailableEvent) {
             this.dontFireOnDataAvailableEvent = false;
 
-            var disableLogs = self.disableLogs;
+            let disableLogs = self.disableLogs;
             self.disableLogs = true;
             this.start(this.timeslice || 5000);
             self.disableLogs = disableLogs;
@@ -1431,7 +1431,7 @@ if (typeof MediaStreamRecorder !== 'undefined') {
 function StereoAudioRecorderHelper(mediaStream, root) {
 
     // variables    
-    var deviceSampleRate = 44100; // range: 22050 to 96000
+    let deviceSampleRate = 44100; // range: 22050 to 96000
 
     if (!ObjectStore.AudioContextConstructor) {
         ObjectStore.AudioContextConstructor = new ObjectStore.AudioContext();
@@ -1440,21 +1440,21 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     // check device sample rate
     deviceSampleRate = ObjectStore.AudioContextConstructor.sampleRate;
 
-    var leftchannel = [];
-    var rightchannel = [];
+    const leftchannel = [];
+    const rightchannel = [];
     var scriptprocessornode;
-    var recording = false;
-    var recordingLength = 0;
+    let recording = false;
+    let recordingLength = 0;
     var volume;
     var audioInput;
-    var sampleRate = root.sampleRate || deviceSampleRate;
+    const sampleRate = root.sampleRate || deviceSampleRate;
 
-    var mimeType = root.mimeType || 'audio/wav';
-    var isPCM = mimeType.indexOf('audio/pcm') > -1;
+    const mimeType = root.mimeType || 'audio/wav';
+    const isPCM = mimeType.indexOf('audio/pcm') > -1;
 
     var context;
 
-    var numChannels = root.audioChannels || 2;
+    const numChannels = root.audioChannels || 2;
 
     this.record = function() {
         recording = true;
@@ -1475,9 +1475,9 @@ function StereoAudioRecorderHelper(mediaStream, root) {
 
         requestDataInvoked = true;
         // clone stuff
-        var internalLeftChannel = leftchannel.slice(0);
-        var internalRightChannel = rightchannel.slice(0);
-        var internalRecordingLength = recordingLength;
+        const internalLeftChannel = leftchannel.slice(0);
+        const internalRightChannel = rightchannel.slice(0);
+        const internalRecordingLength = recordingLength;
 
         // reset the buffers for the new recording
         leftchannel.length = rightchannel.length = [];
@@ -1485,19 +1485,19 @@ function StereoAudioRecorderHelper(mediaStream, root) {
         requestDataInvoked = false;
 
         // we flat the left and right channels down
-        var leftBuffer = mergeBuffers(internalLeftChannel, internalRecordingLength);
+        const leftBuffer = mergeBuffers(internalLeftChannel, internalRecordingLength);
 
-        var interleaved = leftBuffer;
+        let interleaved = leftBuffer;
 
         // we interleave both channels together
         if (numChannels === 2) {
-            var rightBuffer = mergeBuffers(internalRightChannel, internalRecordingLength); // bug fixed via #70,#71
+            const rightBuffer = mergeBuffers(internalRightChannel, internalRecordingLength); // bug fixed via #70,#71
             interleaved = interleave(leftBuffer, rightBuffer);
         }
 
         if (isPCM) {
             // our final binary blob
-            var blob = new Blob([convertoFloat32ToInt16(interleaved)], {
+            let blob = new Blob([convertoFloat32ToInt16(interleaved)], {
                 type: 'audio/pcm'
             });
 
@@ -1507,8 +1507,8 @@ function StereoAudioRecorderHelper(mediaStream, root) {
         }
 
         // we create our wav file
-        var buffer = new ArrayBuffer(44 + interleaved.length * 2);
-        var view = new DataView(buffer);
+        let buffer = new ArrayBuffer(44 + interleaved.length * 2);
+        const view = new DataView(buffer);
 
         // RIFF chunk descriptor
         writeUTFBytes(view, 0, 'RIFF');
@@ -1532,16 +1532,16 @@ function StereoAudioRecorderHelper(mediaStream, root) {
         view.setUint32(40, interleaved.length * 2, true);
 
         // write the PCM samples
-        var lng = interleaved.length;
-        var index = 44;
-        var volume = 1;
-        for (var i = 0; i < lng; i++) {
+        let lng = interleaved.length;
+        let index = 44;
+        let volume = 1;
+        for (let i = 0; i < lng; i++) {
             view.setInt16(index, interleaved[i] * (0x7FFF * volume), true);
             index += 2;
         }
 
         // our final binary blob
-        var blob = new Blob([view], {
+        let blob = new Blob([view], {
             type: 'audio/wav'
         });
 
@@ -1560,12 +1560,12 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     };
 
     function interleave(leftChannel, rightChannel) {
-        var length = leftChannel.length + rightChannel.length;
-        var result = new Float32Array(length);
+        const length = leftChannel.length + rightChannel.length;
+        let result = new Float32Array(length);
 
-        var inputIndex = 0;
+        let inputIndex = 0;
 
-        for (var index = 0; index < length;) {
+        for (let index = 0; index < length;) {
             result[index++] = leftChannel[inputIndex];
             result[index++] = rightChannel[inputIndex];
             inputIndex++;
@@ -1574,11 +1574,11 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     }
 
     function mergeBuffers(channelBuffer, recordingLength) {
-        var result = new Float32Array(recordingLength);
-        var offset = 0;
-        var lng = channelBuffer.length;
-        for (var i = 0; i < lng; i++) {
-            var buffer = channelBuffer[i];
+        const result = new Float32Array(recordingLength);
+        let offset = 0;
+        let lng = channelBuffer.length;
+        for (let i = 0; i < lng; i++) {
+            let buffer = channelBuffer[i];
             result.set(buffer, offset);
             offset += buffer.length;
         }
@@ -1586,15 +1586,15 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     }
 
     function writeUTFBytes(view, offset, string) {
-        var lng = string.length;
-        for (var i = 0; i < lng; i++) {
+        const lng = string.length;
+        for (let i = 0; i < lng; i++) {
             view.setUint8(offset + i, string.charCodeAt(i));
         }
     }
 
     function convertoFloat32ToInt16(buffer) {
-        var l = buffer.length;
-        var buf = new Int16Array(l)
+        let l = buffer.length;
+        const buf = new Int16Array(l)
 
         while (l--) {
             buf[l] = buffer[l] * 0xFFFF; //convert to 16 bit
@@ -1603,18 +1603,18 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     }
 
     // creates the audio context
-    var context = ObjectStore.AudioContextConstructor;
+    let context = ObjectStore.AudioContextConstructor;
 
     // creates a gain node
     ObjectStore.VolumeGainNode = context.createGain();
 
-    var volume = ObjectStore.VolumeGainNode;
+    const volume = ObjectStore.VolumeGainNode;
 
     // creates an audio node from the microphone incoming stream
     ObjectStore.AudioInput = context.createMediaStreamSource(mediaStream);
 
     // creates an audio node from the microphone incoming stream
-    var audioInput = ObjectStore.AudioInput;
+    const audioInput = ObjectStore.AudioInput;
 
     // connect the stream to the gain node
     audioInput.connect(volume);
@@ -1624,7 +1624,7 @@ function StereoAudioRecorderHelper(mediaStream, root) {
     Lower values for buffer size will result in a lower (better) latency.
     Higher values will be necessary to avoid audio breakup and glitches 
     Legal values are 256, 512, 1024, 2048, 4096, 8192, and 16384.*/
-    var bufferSize = root.bufferSize || 2048;
+    let bufferSize = root.bufferSize || 2048;
     if (root.bufferSize === 0) {
         bufferSize = 0;
     }
@@ -1641,7 +1641,7 @@ function StereoAudioRecorderHelper(mediaStream, root) {
 
     console.debug('using audio buffer-size:', bufferSize);
 
-    var requestDataInvoked = false;
+    let requestDataInvoked = false;
 
     // sometimes "scriptprocessornode" disconnects from he destination-node
     // and there is no exception thrown in this case.
@@ -1653,7 +1653,7 @@ function StereoAudioRecorderHelper(mediaStream, root) {
         console.debug('All right-channels are skipped.');
     }
 
-    var isPaused = false;
+    let isPaused = false;
 
     this.pause = function() {
         isPaused = true;
@@ -1671,11 +1671,11 @@ function StereoAudioRecorderHelper(mediaStream, root) {
             return;
         }
 
-        var left = e.inputBuffer.getChannelData(0);
+        const left = e.inputBuffer.getChannelData(0);
         leftchannel.push(new Float32Array(left));
 
         if (numChannels === 2) {
-            var right = e.inputBuffer.getChannelData(1);
+            const right = e.inputBuffer.getChannelData(1);
             rightchannel.push(new Float32Array(right));
         }
         recordingLength += bufferSize;
@@ -1822,7 +1822,7 @@ function WhammyRecorderHelper(mediaStream, root) {
         whammy.frames = [];
     };
 
-    var requestDataInvoked = false;
+    let requestDataInvoked = false;
     this.requestData = function() {
         if (isPaused) {
             return;
@@ -1835,7 +1835,7 @@ function WhammyRecorderHelper(mediaStream, root) {
 
         requestDataInvoked = true;
         // clone stuff
-        var internalFrames = whammy.frames.slice(0);
+        const internalFrames = whammy.frames.slice(0);
 
         // reset the frames for the new recording
 
@@ -1851,7 +1851,7 @@ function WhammyRecorderHelper(mediaStream, root) {
         requestDataInvoked = false;
     };
 
-    var isOnStartedDrawingNonBlankFramesInvoked = false;
+    let isOnStartedDrawingNonBlankFramesInvoked = false;
 
     function drawFrames() {
         if (isPaused) {
@@ -1868,7 +1868,7 @@ function WhammyRecorderHelper(mediaStream, root) {
             return setTimeout(drawFrames, 100);
         }
 
-        var duration = new Date().getTime() - lastTime;
+        let duration = new Date().getTime() - lastTime;
         if (!duration) {
             return drawFrames();
         }
@@ -1897,7 +1897,7 @@ function WhammyRecorderHelper(mediaStream, root) {
         setTimeout(drawFrames, 10);
     }
 
-    var isStopDrawing = false;
+    let isStopDrawing = false;
 
     this.stop = function() {
         isStopDrawing = true;
@@ -1905,51 +1905,51 @@ function WhammyRecorderHelper(mediaStream, root) {
         this.onstop();
     };
 
-    var canvas = document.createElement('canvas');
-    var context = canvas.getContext('2d');
+    let canvas = document.createElement('canvas');
+    let context = canvas.getContext('2d');
 
     var video;
     var lastTime;
     var whammy;
 
-    var self = this;
+    let self = this;
 
     function isBlankFrame(frame, _pixTolerance, _frameTolerance) {
-        var localCanvas = document.createElement('canvas');
+        let localCanvas = document.createElement('canvas');
         localCanvas.width = canvas.width;
         localCanvas.height = canvas.height;
-        var context2d = localCanvas.getContext('2d');
+        let context2d = localCanvas.getContext('2d');
 
-        var sampleColor = {
+        let sampleColor = {
             r: 0,
             g: 0,
             b: 0
         };
-        var maxColorDifference = Math.sqrt(
+        let maxColorDifference = Math.sqrt(
             Math.pow(255, 2) +
             Math.pow(255, 2) +
             Math.pow(255, 2)
         );
-        var pixTolerance = _pixTolerance && _pixTolerance >= 0 && _pixTolerance <= 1 ? _pixTolerance : 0;
-        var frameTolerance = _frameTolerance && _frameTolerance >= 0 && _frameTolerance <= 1 ? _frameTolerance : 0;
+        let pixTolerance = _pixTolerance && _pixTolerance >= 0 && _pixTolerance <= 1 ? _pixTolerance : 0;
+        let frameTolerance = _frameTolerance && _frameTolerance >= 0 && _frameTolerance <= 1 ? _frameTolerance : 0;
 
         var matchPixCount, endPixCheck, maxPixCount;
 
-        var image = new Image();
+        let image = new Image();
         image.src = frame.image;
         context2d.drawImage(image, 0, 0, canvas.width, canvas.height);
-        var imageData = context2d.getImageData(0, 0, canvas.width, canvas.height);
+        let imageData = context2d.getImageData(0, 0, canvas.width, canvas.height);
         matchPixCount = 0;
         endPixCheck = imageData.data.length;
         maxPixCount = imageData.data.length / 4;
 
-        for (var pix = 0; pix < endPixCheck; pix += 4) {
-            var currentColor = {
+        for (let pix = 0; pix < endPixCheck; pix += 4) {
+            let currentColor = {
                 r: imageData.data[pix],
                 g: imageData.data[pix + 1],
                 b: imageData.data[pix + 2]
             };
-            var colorDifference = Math.sqrt(
+            let colorDifference = Math.sqrt(
                 Math.pow(currentColor.r - sampleColor.r, 2) +
                 Math.pow(currentColor.g - sampleColor.g, 2) +
                 Math.pow(currentColor.b - sampleColor.b, 2)
@@ -1968,48 +1968,48 @@ function WhammyRecorderHelper(mediaStream, root) {
     }
 
     function dropBlackFrames(_frames, _framesToCheck, _pixTolerance, _frameTolerance) {
-        var localCanvas = document.createElement('canvas');
+        const localCanvas = document.createElement('canvas');
         localCanvas.width = canvas.width;
         localCanvas.height = canvas.height;
-        var context2d = localCanvas.getContext('2d');
-        var resultFrames = [];
+        const context2d = localCanvas.getContext('2d');
+        let resultFrames = [];
 
-        var checkUntilNotBlack = _framesToCheck === -1;
-        var endCheckFrame = (_framesToCheck && _framesToCheck > 0 && _framesToCheck <= _frames.length) ?
+        const checkUntilNotBlack = _framesToCheck === -1;
+        const endCheckFrame = (_framesToCheck && _framesToCheck > 0 && _framesToCheck <= _frames.length) ?
             _framesToCheck : _frames.length;
-        var sampleColor = {
+        const sampleColor = {
             r: 0,
             g: 0,
             b: 0
         };
-        var maxColorDifference = Math.sqrt(
+        const maxColorDifference = Math.sqrt(
             Math.pow(255, 2) +
             Math.pow(255, 2) +
             Math.pow(255, 2)
         );
-        var pixTolerance = _pixTolerance && _pixTolerance >= 0 && _pixTolerance <= 1 ? _pixTolerance : 0;
-        var frameTolerance = _frameTolerance && _frameTolerance >= 0 && _frameTolerance <= 1 ? _frameTolerance : 0;
-        var doNotCheckNext = false;
+        const pixTolerance = _pixTolerance && _pixTolerance >= 0 && _pixTolerance <= 1 ? _pixTolerance : 0;
+        const frameTolerance = _frameTolerance && _frameTolerance >= 0 && _frameTolerance <= 1 ? _frameTolerance : 0;
+        let doNotCheckNext = false;
 
-        for (var f = 0; f < endCheckFrame; f++) {
+        for (let f = 0; f < endCheckFrame; f++) {
             var matchPixCount, endPixCheck, maxPixCount;
 
             if (!doNotCheckNext) {
-                var image = new Image();
+                const image = new Image();
                 image.src = _frames[f].image;
                 context2d.drawImage(image, 0, 0, canvas.width, canvas.height);
-                var imageData = context2d.getImageData(0, 0, canvas.width, canvas.height);
+                const imageData = context2d.getImageData(0, 0, canvas.width, canvas.height);
                 matchPixCount = 0;
                 endPixCheck = imageData.data.length;
                 maxPixCount = imageData.data.length / 4;
 
-                for (var pix = 0; pix < endPixCheck; pix += 4) {
-                    var currentColor = {
+                for (const pix = 0; pix < endPixCheck; pix += 4) {
+                    const currentColor = {
                         r: imageData.data[pix],
                         g: imageData.data[pix + 1],
                         b: imageData.data[pix + 2]
                     };
-                    var colorDifference = Math.sqrt(
+                    const colorDifference = Math.sqrt(
                         Math.pow(currentColor.r - sampleColor.r, 2) +
                         Math.pow(currentColor.g - sampleColor.g, 2) +
                         Math.pow(currentColor.b - sampleColor.b, 2)
@@ -2043,7 +2043,7 @@ function WhammyRecorderHelper(mediaStream, root) {
         return resultFrames;
     }
 
-    var isPaused = false;
+    let isPaused = false;
 
     this.pause = function() {
         isPaused = true;
@@ -2073,8 +2073,8 @@ function GifRecorder(mediaStream) {
     this.start = function(timeSlice) {
         timeSlice = timeSlice || 1000;
 
-        var imageWidth = this.videoWidth || 320;
-        var imageHeight = this.videoHeight || 240;
+        const imageWidth = this.videoWidth || 320;
+        const imageHeight = this.videoHeight || 240;
 
         canvas.width = video.width = imageWidth;
         canvas.height = video.height = imageHeight;
@@ -2147,7 +2147,7 @@ function GifRecorder(mediaStream) {
     function doneRecording() {
         endTime = Date.now();
 
-        var gifBlob = new Blob([new Uint8Array(gifEncoder.stream().bin)], {
+        const gifBlob = new Blob([new Uint8Array(gifEncoder.stream().bin)], {
             type: 'image/gif'
         });
         self.ondataavailable(gifBlob);
@@ -2167,7 +2167,7 @@ function GifRecorder(mediaStream) {
 
     this.onstop = function() {};
 
-    var isPaused = false;
+    let isPaused = false;
 
     this.pause = function() {
         isPaused = true;
@@ -2181,18 +2181,18 @@ function GifRecorder(mediaStream) {
     this.onstop = function() {};
 
     // Reference to itself
-    var self = this;
+    const self = this;
 
-    var canvas = document.createElement('canvas');
-    var context = canvas.getContext('2d');
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
 
-    var video = document.createElement('video');
+    const video = document.createElement('video');
     video.muted = true;
     video.autoplay = true;
     video.src = URL.createObjectURL(mediaStream);
     video.play();
 
-    var lastAnimationFrame = null;
+    const lastAnimationFrame = null;
     var startTime, endTime, lastFrameTime;
 
     var gifEncoder;
@@ -2217,12 +2217,12 @@ if (typeof MediaStreamRecorder !== 'undefined') {
  * @typedef Whammy
  * @class
  * @example
- * var recorder = new Whammy().Video(15);
+ * let recorder = new Whammy().Video(15);
  * recorder.add(context || canvas || dataURL);
- * var output = recorder.compile();
+ * const output = recorder.compile();
  */
 
-var Whammy = (function() {
+let Whammy = (function() {
     // a more abstract-ish API
 
     function WhammyVideo(duration, quality) {
@@ -2263,27 +2263,27 @@ var Whammy = (function() {
     };
 
     function processInWebWorker(_function) {
-        var blob = URL.createObjectURL(new Blob([_function.toString(),
+        let blob = URL.createObjectURL(new Blob([_function.toString(),
             'this.onmessage =  function (e) {' + _function.name + '(e.data);}'
         ], {
             type: 'application/javascript'
         }));
 
-        var worker = new Worker(blob);
+        const worker = new Worker(blob);
         URL.revokeObjectURL(blob);
         return worker;
     }
 
     function whammyInWebWorker(frames) {
         function ArrayToWebM(frames) {
-            var info = checkFrames(frames);
+            const info = checkFrames(frames);
             if (!info) {
                 return [];
             }
 
-            var clusterMaxDuration = 30000;
+            const clusterMaxDuration = 30000;
 
-            var EBML = [{
+            const EBML = [{
                 'id': 0x1a45dfa3, // EBML
                 'data': [{
                     'data': 1,
@@ -2364,20 +2364,20 @@ var Whammy = (function() {
             }];
 
             //Generate clusters (max duration)
-            var frameNumber = 0;
-            var clusterTimecode = 0;
+            let frameNumber = 0;
+            const clusterTimecode = 0;
             while (frameNumber < frames.length) {
 
-                var clusterFrames = [];
-                var clusterDuration = 0;
+                const clusterFrames = [];
+                const clusterDuration = 0;
                 do {
                     clusterFrames.push(frames[frameNumber]);
                     clusterDuration += frames[frameNumber].duration;
                     frameNumber++;
                 } while (frameNumber < frames.length && clusterDuration < clusterMaxDuration);
 
-                var clusterCounter = 0;
-                var cluster = {
+                const clusterCounter = 0;
+                const cluster = {
                     'id': 0x1f43b675, // Cluster
                     'data': getClusterData(clusterTimecode, clusterCounter, clusterFrames)
                 }; //Add cluster to segment
@@ -2393,7 +2393,7 @@ var Whammy = (function() {
                 'data': clusterTimecode,
                 'id': 0xe7 // Timecode
             }].concat(clusterFrames.map(function(webp) {
-                var block = makeSimpleBlock({
+                const block = makeSimpleBlock({
                     discardable: 0,
                     frame: webp.data.slice(4),
                     invisible: 0,
@@ -2420,11 +2420,11 @@ var Whammy = (function() {
                 return;
             }
 
-            var width = frames[0].width,
+            let width = frames[0].width,
                 height = frames[0].height,
                 duration = frames[0].duration;
 
-            for (var i = 1; i < frames.length; i++) {
+            for (let i = 1; i < frames.length; i++) {
                 duration += frames[i].duration;
             }
             return {
@@ -2435,7 +2435,7 @@ var Whammy = (function() {
         }
 
         function numToBuffer(num) {
-            var parts = [];
+            const parts = [];
             while (num > 0) {
                 parts.push(num & 0xff);
                 num = num >> 8;
@@ -2450,19 +2450,19 @@ var Whammy = (function() {
         }
 
         function bitsToBuffer(bits) {
-            var data = [];
-            var pad = (bits.length % 8) ? (new Array(1 + 8 - (bits.length % 8))).join('0') : '';
+            let data = [];
+            let pad = (bits.length % 8) ? (new Array(1 + 8 - (bits.length % 8))).join('0') : '';
             bits = pad + bits;
-            for (var i = 0; i < bits.length; i += 8) {
+            for (let i = 0; i < bits.length; i += 8) {
                 data.push(parseInt(bits.substr(i, 8), 2));
             }
             return new Uint8Array(data);
         }
 
         function generateEBML(json) {
-            var ebml = [];
-            for (var i = 0; i < json.length; i++) {
-                var data = json[i].data;
+            const ebml = [];
+            for (let i = 0; i < json.length; i++) {
+                let data = json[i].data;
 
                 if (typeof data === 'object') {
                     data = generateEBML(data);
@@ -2476,11 +2476,11 @@ var Whammy = (function() {
                     data = strToBuffer(data);
                 }
 
-                var len = data.size || data.byteLength || data.length;
-                var zeroes = Math.ceil(Math.ceil(Math.log(len) / Math.log(2)) / 8);
-                var sizeToString = len.toString(2);
-                var padded = (new Array((zeroes * 7 + 7 + 1) - sizeToString.length)).join('0') + sizeToString;
-                var size = (new Array(zeroes)).join('0') + '1' + padded;
+                let len = data.size || data.byteLength || data.length;
+                const zeroes = Math.ceil(Math.ceil(Math.log(len) / Math.log(2)) / 8);
+                const sizeToString = len.toString(2);
+                const padded = (new Array((zeroes * 7 + 7 + 1) - sizeToString.length)).join('0') + sizeToString;
+                const size = (new Array(zeroes)).join('0') + '1' + padded;
 
                 ebml.push(numToBuffer(json[i].id));
                 ebml.push(bitsToBuffer(size));
@@ -2493,17 +2493,17 @@ var Whammy = (function() {
         }
 
         function toBinStrOld(bits) {
-            var data = '';
-            var pad = (bits.length % 8) ? (new Array(1 + 8 - (bits.length % 8))).join('0') : '';
+            let data = '';
+            const pad = (bits.length % 8) ? (new Array(1 + 8 - (bits.length % 8))).join('0') : '';
             bits = pad + bits;
-            for (var i = 0; i < bits.length; i += 8) {
+            for (let i = 0; i < bits.length; i += 8) {
                 data += String.fromCharCode(parseInt(bits.substr(i, 8), 2));
             }
             return data;
         }
 
         function makeSimpleBlock(data) {
-            var flags = 0;
+            const flags = 0;
 
             if (data.keyframe) {
                 flags |= 128;
@@ -2525,7 +2525,7 @@ var Whammy = (function() {
                 throw 'TrackNumber > 127 not supported';
             }
 
-            var out = [data.trackNum | 0x80, data.timecode >> 8, data.timecode & 0xff, flags].map(function(e) {
+            const out = [data.trackNum | 0x80, data.timecode >> 8, data.timecode & 0xff, flags].map(function(e) {
                 return String.fromCharCode(e);
             }).join('') + data.frame;
 
@@ -2533,10 +2533,10 @@ var Whammy = (function() {
         }
 
         function parseWebP(riff) {
-            var VP8 = riff.RIFF[0].WEBP[0];
+            const VP8 = riff.RIFF[0].WEBP[0];
 
-            var frameStart = VP8.indexOf('\x9d\x01\x2a'); // A VP8 keyframe starts with the 0x9d012a header
-            for (var i = 0, c = []; i < 4; i++) {
+            const frameStart = VP8.indexOf('\x9d\x01\x2a'); // A VP8 keyframe starts with the 0x9d012a header
+            for (let i = 0, c = []; i < 4; i++) {
                 c[i] = VP8.charCodeAt(frameStart + 3 + i);
             }
 
@@ -2557,19 +2557,19 @@ var Whammy = (function() {
 
         function getStrLength(string, offset) {
             return parseInt(string.substr(offset + 4, 4).split('').map(function(i) {
-                var unpadded = i.charCodeAt(0).toString(2);
+                const unpadded = i.charCodeAt(0).toString(2);
                 return (new Array(8 - unpadded.length + 1)).join('0') + unpadded;
             }).join(''), 2);
         }
 
         function parseRIFF(string) {
-            var offset = 0;
-            var chunks = {};
+            const offset = 0;
+            const chunks = {};
 
             while (offset < string.length) {
-                var id = string.substr(offset, 4);
-                var len = getStrLength(string, offset);
-                var data = string.substr(offset + 4 + 4, len);
+                const id = string.substr(offset, 4);
+                const len = getStrLength(string, offset);
+                const data = string.substr(offset + 4 + 4, len);
                 offset += 4 + 4 + len;
                 chunks[id] = chunks[id] || [];
 
@@ -2589,8 +2589,8 @@ var Whammy = (function() {
             }).reverse().join('');
         }
 
-        var webm = new ArrayToWebM(frames.map(function(frame) {
-            var webp = parseWebP(parseRIFF(atob(frame.image.slice(23))));
+        const webm = new ArrayToWebM(frames.map(function(frame) {
+            const webp = parseWebP(parseRIFF(atob(frame.image.slice(23))));
             webp.duration = frame.duration;
             return webp;
         }));
@@ -2610,7 +2610,7 @@ var Whammy = (function() {
      * });
      */
     WhammyVideo.prototype.compile = function(callback) {
-        var webWorker = processInWebWorker(whammyInWebWorker);
+        const webWorker = processInWebWorker(whammyInWebWorker);
 
         webWorker.onmessage = function(event) {
             if (event.data.error) {
@@ -2658,15 +2658,15 @@ if (typeof MediaStreamRecorder !== 'undefined') {
 
 (function() {
     window.ConcatenateBlobs = function(blobs, type, callback) {
-        var buffers = [];
+        const buffers = [];
 
-        var index = 0;
+        let index = 0;
 
         function readAsArrayBuffer() {
             if (!blobs[index]) {
                 return concatenateBuffers();
             }
-            var reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = function(event) {
                 buffers.push(event.target.result);
                 index++;
@@ -2678,24 +2678,24 @@ if (typeof MediaStreamRecorder !== 'undefined') {
         readAsArrayBuffer();
 
         function concatenateBuffers() {
-            var byteLength = 0;
+            const byteLength = 0;
             buffers.forEach(function(buffer) {
                 byteLength += buffer.byteLength;
             });
 
-            var tmp = new Uint16Array(byteLength);
-            var lastOffset = 0;
+            const tmp = new Uint16Array(byteLength);
+            const lastOffset = 0;
             buffers.forEach(function(buffer) {
-                // BYTES_PER_ELEMENT == 2 for Uint16Array
-                var reusableByteLength = buffer.byteLength;
-                if (reusableByteLength % 2 != 0) {
+                // BYTES_PER_ELEMENT === 2 for Uint16Array
+                const reusableByteLength = buffer.byteLength;
+                if (reusableByteLength % 2 !== 0) {
                     buffer = buffer.slice(0, reusableByteLength - 1)
                 }
                 tmp.set(new Uint16Array(buffer), lastOffset);
                 lastOffset += reusableByteLength;
             });
 
-            var blob = new Blob([tmp.buffer], {
+            const blob = new Blob([tmp.buffer], {
                 type: type
             });
 

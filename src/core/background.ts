@@ -5,7 +5,7 @@ const connections = {};
 // panel.ts 和 background.ts 的通信
 chrome.runtime.onConnect.addListener(function (port) {
     const extensionListener = function (message) {
-        if (message.name == 'original') {
+        if (message.name === 'original') {
             connections[message.tabId] = port;
         }
         return true;
@@ -15,7 +15,7 @@ chrome.runtime.onConnect.addListener(function (port) {
         port.onMessage.removeListener(extensionListener);
         const tabs = Object.keys(connections);
         for (let i = 0, len = tabs.length; i < len; i++) {
-            if (connections[tabs[i]] == port) {
+            if (connections[tabs[i]] === port) {
                 delete connections[tabs[i]];
                 break;
             }
@@ -23,7 +23,7 @@ chrome.runtime.onConnect.addListener(function (port) {
     });
 });
 
-declare const MediaRecorder: any;
+declare const MediaRecorder: unknown;
 
 let mediaRecorder;
 let recordedBlobs;
@@ -83,7 +83,7 @@ mediaSource.addEventListener('sourceopen', handleSourceOpen, false);
 
 /*
  * 回调处理就是需要赋值视频数据的地方，
- * 调用MediaSourceBuffer::addSourceBuffer方法来   ==>  构建一个存放视频数据的Buffer；
+ * 调用MediaSourceBuffer::addSourceBuffer方法来   ===>  构建一个存放视频数据的Buffer；
  */
 function handleSourceOpen(event) {
     trace('MediaSource opened！');

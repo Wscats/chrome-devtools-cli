@@ -1,14 +1,14 @@
 declare interface Window {
-    T_SHEET: any;
-    animationFrameID: any;
-    // getrangeSelections: any;
-    SpreadsheetApp: any;
-    app: any;
-    stream: any;
+    T_SHEET: unknown;
+    animationFrameID: unknown;
+    // getrangeSelections: unknown;
+    SpreadsheetApp: unknown;
+    app: unknown;
+    stream: unknown;
     // 录屏
-    recordScreen: any;
-    __console: any;
+    recordScreen: unknown;
+    __console: unknown;
     // 粘贴板定时器
-    pasteRecord: any;
-    networkSpeedTimer: any;
+    pasteRecord: unknown;
+    networkSpeedTimer: unknown;
 }

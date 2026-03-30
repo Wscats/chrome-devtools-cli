@@ -1,7 +1,7 @@
 class Tool {
-    public port: any;
-    public listen: any;
-    public send: any;
+    public port: unknown;
+    public listen: unknown;
+    public send: unknown;
     constructor() {
         // 初始化，与 background.ts 建立连接
         let { port, listen, send } = this.sendMessageToBackground();
@@ -33,7 +33,7 @@ class Tool {
         });
     };
     // 3.panel.ts 与 content.ts 的通信方案
-    sendMessageToContent = (message: any) => {
+    sendMessageToContent = (message: unknown) => {
         window.postMessage(message, '*');
     };
 

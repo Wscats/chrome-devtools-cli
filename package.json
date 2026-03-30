@@ -7,7 +7,10 @@
     "clean": "rimraf dist",
     "test": "npx jest",
     "lint": "eslint src --ext .ts,.tsx,.js,.jsx --fix",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "lint:check": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "author": "enoyao",
   "license": "MIT",
@@ -47,5 +50,14 @@
   },
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "keywords": [
+    "chrome",
+    "devtools",
+    "cli"
+  ],
+  "bugs": {
+    "url": "https://github.com/wscats/chrome-devtools-cli/issues"
+  },
+  "homepage": "https://github.com/wscats/chrome-devtools-cli#readme"
 }

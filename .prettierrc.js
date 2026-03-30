@@ -1,3 +1,5 @@
+'use strict';
+
 // .prettierrc.js
 module.exports = {
     // max 100 characters per line
