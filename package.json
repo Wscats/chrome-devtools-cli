@@ -5,7 +5,9 @@
     "watch": "webpack --config webpack/webpack.dev.js --watch",
     "build": "webpack --config webpack/webpack.prod.js",
     "clean": "rimraf dist",
-    "test": "npx jest"
+    "test": "npx jest",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx --fix",
+    "type-check": "tsc --noEmit"
   },
   "author": "enoyao",
   "license": "MIT",
@@ -42,5 +44,8 @@
     "react-dom": "16.12.0",
     "react-redux": "7.1.3",
     "redux": "4.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
