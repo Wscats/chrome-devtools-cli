@@ -1,1 +1,2 @@
-window.postMessage({"test": '你好！'}, '*');
+/** Send a test message to the page for debugging. */
+window.postMessage({ test: 'hello' }, '*');

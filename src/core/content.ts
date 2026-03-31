@@ -1,27 +1,35 @@
-const handshake = (e) => {
-    // 断开 inject.ts 和 content.ts 的通信
-    if (e.data.payload === 'shutdown') {
-        window.removeEventListener('message', handshake);
-    }
-    try {
-        chrome.runtime.sendMessage(e.data, function(response) {
-            console.log('收到来自后台的回复：' + response);
-        });
-    } catch (error) {
-        console.log(error);
-    }
+/** Content script: bridges inject.ts and background.ts communication. */
+
+/** Handle messages from inject.ts and forward to background.ts. */
+const handshake = (e: MessageEvent): void => {
+  if (e.data.payload === 'shutdown') {
+    window.removeEventListener('message', handshake);
+    return;
+  }
+  try {
+    chrome.runtime.sendMessage(e.data, (response) => {
+      if (chrome.runtime.lastError) {
+        console.error('Background response error:', chrome.runtime.lastError.message);
+        return;
+      }
+      console.log('Background response:', response);
+    });
+  } catch (error) {
+    console.error('Failed to send message to background:', error);
+  }
 };
 
-// inject.ts 和 content.ts 的通信
 window.addEventListener('message', handshake);
 
-const sendListening = () => {
-    window.postMessage(
-        {
-            source: 'tencent-docs-devtools-content-script',
-            payload: 'listening'
-        },
-        '*'
-    );
+/** Notify inject.ts that content script is ready. */
+const sendListening = (): void => {
+  window.postMessage(
+    {
+      source: 'tencent-docs-devtools-content-script',
+      payload: 'listening',
+    },
+    '*',
+  );
 };
+
 sendListening();

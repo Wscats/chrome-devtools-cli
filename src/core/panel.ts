@@ -1,72 +1,74 @@
-class Tool {
-    public port: unknown;
-    public listen: unknown;
-    public send: unknown;
-    constructor() {
-        // 初始化，与 background.ts 建立连接
-        let { port, listen, send } = this.sendMessageToBackground();
-        this.port = port;
-        this.listen = listen;
-        this.send = send;
-    }
-    // 1.panel.ts 与 inject.ts 的通信方案，使用链接的方式
-    injectScriptLinkToPage = (scriptName: string, cb: Function): void => {
-        const src = `
+/**
+ * DevTools panel communication tool.
+ * Provides methods for panel.ts to communicate with inject.ts, content.ts, and background.ts.
+ */
+
+type CallbackFn = (...args: unknown[]) => void;
+
+class DevToolsCommunicator {
+  public port: chrome.runtime.Port;
+  public listen: (fn: CallbackFn) => void;
+  public send: (data: unknown) => void;
+
+  constructor() {
+    const { port, listen, send } = this.connectToBackground();
+    this.port = port;
+    this.listen = listen;
+    this.send = send;
+  }
+
+  /** Inject a script file into the inspected page via link. */
+  injectScriptLinkToPage = (scriptName: string, cb: CallbackFn): void => {
+    const src = `
       (function() {
         var script = document.constructor.prototype.createElement.call(document, 'script');
         script.src = "${chrome.runtime.getURL(scriptName)}";
         document.documentElement.appendChild(script);
-        // script.parentNode.removeChild(script);
       })()
     `;
-        chrome.devtools.inspectedWindow.eval(src, (res, err) => {
-            if (err) {
-                console.log(err);
-            }
-            cb();
-        });
-    };
-    // 2.panel.ts 与 inject.ts 的通信方案，使用字符串的方式
-    injectScriptStringToPage = (message: string, callback: Function = null) => {
-        chrome.devtools.inspectedWindow.eval(message, (value) => {
-            callback && callback(value);
-        });
-    };
-    // 3.panel.ts 与 content.ts 的通信方案
-    sendMessageToContent = (message: unknown) => {
-        window.postMessage(message, '*');
-    };
+    chrome.devtools.inspectedWindow.eval(src, (_res, err) => {
+      if (err) {
+        console.error('Script injection error:', err);
+      }
+      cb();
+    });
+  };
 
-    // 4.panel.ts 与 background.ts 的通信方案，注意是一个长连接
-    // 使用 window.postMessage({name:1}, '*')测试
-    sendMessageToBackground = () => {
-        // 建立长连接
-        const port = chrome.runtime.connect({ name: 'devtools' });
-        // 监听断开
-        // 主动关闭使用 port.disconnect();
-        port.onDisconnect.addListener(() => { });
-        // 监听 background.ts 消息
-        // port.onMessage.addListener((message) => {
-        //     console.log(`后台已传来消息：${JSON.stringify(message)}`);
-        //     return true;
-        // });
-        // 往 background.ts 发送消息
-        port.postMessage({
-            name: 'original',
-            tabId: chrome.devtools.inspectedWindow.tabId
-        });
+  /** Inject a script string into the inspected page for evaluation. */
+  injectScriptStringToPage = (message: string, callback?: CallbackFn): void => {
+    chrome.devtools.inspectedWindow.eval(message, (value) => {
+      callback?.(value);
+    });
+  };
 
-        // 释放 port 用于在外部监听
-        return {
-            port,
-            listen(fn) {
-                port.onMessage.addListener(fn);
-            },
-            send(data) {
-                port.postMessage(data);
-            }
-        };
+  /** Send a message to content.ts via window.postMessage. */
+  sendMessageToContent = (message: unknown): void => {
+    window.postMessage(message, '*');
+  };
+
+  /** Establish a long-lived connection with background.ts. */
+  private connectToBackground() {
+    const port = chrome.runtime.connect({ name: 'devtools' });
+
+    port.onDisconnect.addListener(() => {
+      console.log('Disconnected from background');
+    });
+
+    port.postMessage({
+      name: 'original',
+      tabId: chrome.devtools.inspectedWindow.tabId,
+    });
+
+    return {
+      port,
+      listen(fn: CallbackFn) {
+        port.onMessage.addListener(fn);
+      },
+      send(data: unknown) {
+        port.postMessage(data);
+      },
     };
+  }
 }
-// 提供通讯手段的工具方法
-export default new Tool();
+
+export default new DevToolsCommunicator();
